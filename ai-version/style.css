@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f4f4f5;
+    color: #1c1c1e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+    padding: 2.5rem 1rem;
+}
+
+.todo-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    padding: 2rem;
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.todo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.todo-form input[type="text"] {
+    flex: 1 1 100%;
+}
+
+.todo-form input[type="datetime-local"] {
+    flex: 1 1 auto;
+}
+
+.todo-form input {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1c1c1e;
+    background-color: #fafafa;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-form input:focus {
+    border-color: #1c1c1e;
+    box-shadow: 0 0 0 3px rgba(28, 28, 30, 0.08);
+    background-color: #ffffff;
+}
+
+.todo-form button {
+    padding: 0.6rem 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #1c1c1e;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.todo-form button:hover {
+    background-color: #3a3a3c;
+}
+
+.todo-form button:active {
+    transform: scale(0.97);
+}
+
+.todo-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    background-color: #fafafa;
+    animation: fade-in 0.15s ease;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.todo-text {
+    font-size: 0.98rem;
+    word-break: break-word;
+}
+
+.todo-time {
+    font-size: 0.78rem;
+    color: #71717a;
+}
+
+.todo-item.completed {
+    background-color: #f4f4f5;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #a1a1aa;
+}
+
+.todo-item.completed .todo-time {
+    color: #c4c4c8;
+}
+
+.delete-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.empty-message {
+    display: none;
+    text-align: center;
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    margin: 1.5rem 0 0;
+}

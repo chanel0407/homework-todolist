@@ -1,0 +1,20 @@
+.todo-container {
+    max-width: 1200px;
+    margin: 1em auto;
+    text-align: center;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1em;
+    padding: 10px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #ccc;
+}
